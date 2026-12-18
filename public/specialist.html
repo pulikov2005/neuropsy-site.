@@ -139,7 +139,13 @@ if(timeStage){
     stage.append(title,group);timeStage.parentNode.insertBefore(stage,timeStage);
   });
   const reset=timeStage.querySelector('.filter-actions');
-  if(reset){const stage=document.createElement('div');stage.className='filter-section';const title=document.createElement('div');title.className='filter-title';title.textContent='Проверьте выбранные критерии';stage.append(title,reset);timeStage.parentNode.insertBefore(stage,timeStage);}
+  if(reset){
+    reset.classList.add('wizard-utility');
+    const utility=document.createElement('div');
+    utility.className='wizard-utility-row';
+    utility.append(reset);
+    timeStage.parentNode.insertBefore(utility,timeStage);
+  }
   timeStage.remove();
 }
 const orderedStages=[...filterPanel.querySelectorAll('.filter-section')];
@@ -150,7 +156,7 @@ const progressTrack=progress.querySelector('.wizard-progress-track');
 orderedStages.forEach(()=>{const segment=document.createElement('i');progressTrack.append(segment)});
 let currentStage=0;
 const resultsPanel=document.getElementById('resultsPanel');
-function showStage(index){currentStage=Math.max(0,Math.min(index,orderedStages.length-1));orderedStages.forEach((stage,i)=>stage.classList.toggle('wizard-active',i===currentStage));[...progressTrack.children].forEach((el,i)=>el.classList.toggle('done',i<=currentStage));progress.querySelector('.wizard-count').textContent=`Шаг ${currentStage+1} из ${orderedStages.length}`;document.getElementById('wizardBack').disabled=currentStage===0;document.getElementById('wizardNext').textContent=currentStage===orderedStages.length-1?'Показать специалиста':'Далее →';}
+function showStage(index){currentStage=Math.max(0,Math.min(index,orderedStages.length-1));orderedStages.forEach((stage,i)=>stage.classList.toggle('wizard-active',i===currentStage));[...progressTrack.children].forEach((el,i)=>el.classList.toggle('done',i<=currentStage));progress.querySelector('.wizard-count').textContent=`Шаг ${currentStage+1} из ${orderedStages.length}`;document.getElementById('wizardBack').disabled=currentStage===0;document.getElementById('wizardNext').textContent=currentStage===orderedStages.length-1?'Подобрать специалиста':'Далее →';}
 document.getElementById('wizardBack').addEventListener('click',()=>{if(currentStage>0)showStage(currentStage-1)});
 document.getElementById('wizardNext').addEventListener('click',()=>{if(currentStage<orderedStages.length-1){showStage(currentStage+1);filterPanel.scrollIntoView({behavior:'smooth',block:'center'});}else{renderExperts();resultsPanel.classList.remove('hidden');resultsPanel.scrollIntoView({behavior:'smooth',block:'start'});}});
 // После сброса возвращаем пользователя к первому вопросу и скрываем результаты.
